@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #09080E;
+  --color-obsidian-surface: #0D0A16;
+  --color-obsidian-elevated: #141022;
+  --color-obsidian-border: #241D38;
+  --color-vault-violet: #9333EA;
+  --color-vault-lavender: #C084FC;
+  --color-vault-emerald: #34D399;
+}
+
+@layer base {
+  html {
+    background-color: #09080E;
+    color: #F4F1FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #09080E;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle dark scrollbar matching obsidian surface */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #09080E;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #241D38;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3B2E5C;
+  }
+
+  /* Refined keyboard focus rings for accessibility */
+  :focus-visible {
+    outline: 2px solid #C084FC;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
